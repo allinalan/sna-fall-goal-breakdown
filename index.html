@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sharp Ninja Academy — Fall Goal Breakdown</title>
+<style>
+:root{
+  --bg:#070c16; --panel:#0e1626; --panel2:#131f33; --line:#1e2d47;
+  --blue:#3b82f6; --blue2:#60a5fa; --ice:#bfdbfe;
+  --txt:#eef4ff; --mut:#8ea3c4; --gold:#fbbf24;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:radial-gradient(1200px 600px at 50% -10%,#12203a 0%,var(--bg) 60%);
+  color:var(--txt); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Arial,sans-serif;
+  -webkit-font-smoothing:antialiased; padding:0 0 60px;
+}
+.wrap{max-width:960px;margin:0 auto;padding:0 18px}
+header{text-align:center;padding:36px 0 20px}
+.brand{
+  display:inline-flex;align-items:center;gap:10px;
+  font-weight:800;letter-spacing:.22em;font-size:12px;color:var(--blue2);
+  border:1px solid var(--line);border-radius:999px;padding:8px 18px;background:rgba(59,130,246,.07);
+}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--blue);box-shadow:0 0 12px var(--blue)}
+h1{font-size:clamp(28px,5.5vw,44px);line-height:1.08;margin:18px 0 8px;font-weight:800;letter-spacing:-.02em}
+h1 em{font-style:normal;color:var(--blue2)}
+.sub{color:var(--mut);font-size:15px;max-width:560px;margin:0 auto;line-height:1.55}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;margin-top:22px}
+.card h2{font-size:12px;letter-spacing:.18em;color:var(--mut);margin:0 0 16px;font-weight:700;text-transform:uppercase}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
+label{display:block;font-size:12.5px;color:var(--mut);margin-bottom:6px;font-weight:600}
+.ip{position:relative}
+.ip input{
+  width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:10px;
+  color:var(--txt);font-size:19px;font-weight:700;padding:12px 40px 12px 14px;outline:none;
+  font-family:inherit;
+}
+.ip input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(59,130,246,.18)}
+.ip .aff{position:absolute;right:13px;top:50%;transform:translateY(-50%);color:var(--mut);font-size:14px;font-weight:700;pointer-events:none}
+.ip.pre input{padding:12px 14px 12px 30px}
+.ip.pre .pfx{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--mut);font-size:16px;font-weight:700;pointer-events:none}
+.hint{font-size:13px;color:var(--mut);margin-top:6px;line-height:1.45}
+
+.chain{display:flex;flex-direction:column;gap:0}
+.step{display:flex;gap:16px;align-items:flex-start;padding:15px 0;border-bottom:1px dashed var(--line)}
+.step:last-child{border-bottom:0}
+.num{flex:0 0 30px;height:30px;border-radius:9px;background:rgba(59,130,246,.13);border:1px solid var(--line);
+     display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;color:var(--blue2)}
+.sbody{flex:1;min-width:0}
+.slab{font-size:14.5px;font-weight:700;margin-bottom:3px}
+.smath{font-size:13px;color:var(--mut);font-variant-numeric:tabular-nums;line-height:1.5}
+.sval{flex:0 0 auto;text-align:right;font-size:24px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.sval small{display:block;font-size:11px;font-weight:700;color:var(--mut);letter-spacing:.08em;text-transform:uppercase;margin-top:2px}
+
+.hero{background:linear-gradient(150deg,#123a7a 0%,#0d2450 55%,#0b1a38 100%);
+      border:1px solid #2a4d8a;border-radius:18px;padding:24px;margin-top:22px;
+      box-shadow:0 18px 50px -22px rgba(59,130,246,.55)}
+.hero .h2{font-size:12px;letter-spacing:.2em;color:var(--ice);font-weight:800;text-transform:uppercase;margin-bottom:4px}
+.hero .hsub{font-size:13px;color:#a9c6f2;margin-bottom:18px}
+.tri{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.tile{background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.13);border-radius:13px;padding:16px;text-align:center}
+.tile .big{font-size:clamp(30px,7vw,42px);font-weight:800;line-height:1;letter-spacing:-.03em}
+.tile .cap{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#b8d0f5;font-weight:700;margin-top:8px}
+.tile.pri{background:rgba(96,165,250,.16);border-color:rgba(147,197,253,.4)}
+.tile.pri .big{color:#fff}
+.punch{margin-top:18px;padding-top:16px;border-top:1px solid rgba(255,255,255,.14);font-size:15px;line-height:1.6;color:#dbe9ff}
+.punch b{color:#fff}
+
+details{margin-top:14px;border-top:1px solid var(--line);padding-top:14px}
+summary{cursor:pointer;font-size:12.5px;color:var(--blue2);font-weight:700;letter-spacing:.04em;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:before{content:"▸ ";}
+details[open] summary:before{content:"▾ ";}
+.assump{margin-top:14px}
+.note{font-size:13.5px;color:var(--mut);line-height:1.6;margin-top:12px}
+.btn{display:inline-block;margin-top:14px;background:transparent;border:1px solid var(--line);color:var(--mut);
+     border-radius:9px;padding:9px 15px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit}
+.btn:hover{border-color:var(--blue);color:var(--blue2)}
+footer{text-align:center;margin-top:34px;color:#5d7096;font-size:12px;line-height:1.8}
+footer b{color:var(--blue2);letter-spacing:.14em}
+.warn{color:var(--gold);font-size:12.5px;margin-top:10px;display:none;font-weight:600}
+@media(max-width:520px){ .sval{font-size:20px} .step{gap:11px} }
+@media print{ body{background:#fff;color:#000} .card,.hero{border-color:#ccc;background:#fff;box-shadow:none} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="brand"><span class="dot"></span> SHARP NINJA ACADEMY</div>
+  <h1>What does your fall <em>actually</em> take?</h1>
+  <p class="sub">Put your goal in. This turns it into demos per week and hours on the phone — the only two numbers you can actually put on a calendar.</p>
+</header>
+
+<div class="card">
+  <h2>Your numbers</h2>
+  <div class="grid">
+    <div>
+      <label for="goal">Fall sales goal</label>
+      <div class="ip pre"><span class="pfx">$</span><input id="goal" type="number" min="0" step="100" value="8000"></div>
+    </div>
+    <div>
+      <label for="avg">Your average order</label>
+      <div class="ip pre"><span class="pfx">$</span><input id="avg" type="number" min="1" step="25" value="500"></div>
+      <div class="hint">Use what you actually averaged this summer.</div>
+    </div>
+    <div>
+      <label for="close">Closing ratio</label>
+      <div class="ip"><input id="close" type="number" min="1" max="100" step="1" value="50"><span class="aff">%</span></div>
+      <div class="hint">Of the demos you held, how many bought?</div>
+    </div>
+    <div>
+      <label for="comp">Completion ratio</label>
+      <div class="ip"><input id="comp" type="number" min="1" max="100" step="1" value="80"><span class="aff">%</span></div>
+      <div class="hint">Of the demos you booked, how many happened?</div>
+    </div>
+    <div>
+      <label for="weeks">Weeks in the campaign</label>
+      <div class="ip"><input id="weeks" type="number" min="1" max="52" step="1" value="17"><span class="aff">wks</span></div>
+    </div>
+  </div>
+
+  <details>
+    <summary>Adjust the phone assumptions</summary>
+    <div class="grid assump">
+      <div>
+        <label for="cpb">Calls it takes to book</label>
+        <div class="ip"><input id="cpb" type="number" min="1" step="1" value="25"><span class="aff">calls</span></div>
+      </div>
+      <div>
+        <label for="bpb">Demos booked from those calls</label>
+        <div class="ip"><input id="bpb" type="number" min="1" step="1" value="2"><span class="aff">demos</span></div>
+      </div>
+      <div>
+        <label for="cph">Calls you get through in an hour</label>
+        <div class="ip"><input id="cph" type="number" min="1" step="1" value="25"><span class="aff">calls</span></div>
+      </div>
+    </div>
+    <div class="note">Company-wide, about <b>2 demos get booked for every 25 calls</b>, and 25 calls is roughly an hour on the phone. Some days are faster, some slower — that's the average. Change these once you know your own numbers.</div>
+  </details>
+  <button class="btn" id="reset">Reset to defaults</button>
+  <div class="warn" id="warn">Check your inputs — every field needs a number above zero.</div>
+</div>
+
+<div class="card">
+  <h2>The math, step by step</h2>
+  <div class="chain" id="chain"></div>
+</div>
+
+<div class="hero">
+  <div class="h2">So here's your week</div>
+  <div class="hsub">This is the whole fall, translated into one repeatable week.</div>
+  <div class="tri">
+    <div class="tile"><div class="big" id="t1">—</div><div class="cap">Demos booked / week</div></div>
+    <div class="tile"><div class="big" id="t2">—</div><div class="cap">Calls / week</div></div>
+    <div class="tile pri"><div class="big" id="t3">—</div><div class="cap">Hours on the phone / week</div></div>
+  </div>
+  <div class="punch" id="punch"></div>
+</div>
+
+<div class="card">
+  <h2>Now put it in the calendar</h2>
+  <div class="note" style="margin-top:0">
+    A number you didn't schedule is a wish. Two things go in your calendar every week:
+  </div>
+  <div class="chain" style="margin-top:6px">
+    <div class="step"><div class="num">1</div><div class="sbody"><div class="slab">Your demos</div><div class="smath" id="calDemos">&mdash;</div></div></div>
+    <div class="step"><div class="num">2</div><div class="sbody"><div class="slab">Your phone time</div><div class="smath" id="calPhone">&mdash;</div></div></div>
+  </div>
+  <div class="note">
+    Give those blocks your best hours of the week &mdash; not your leftover ones. Then run every yes
+    you say this fall through one question: <b>was it in the schedule?</b>
+  </div>
+</div>
+
+<footer>
+  <b>SHARP NINJA ACADEMY</b><br>
+  Fall Campaign Goal Breakdown
+</footer>
+</div>
+
+<script>
+(function(){
+  var F={goal:8000,avg:500,close:50,comp:80,weeks:17,cpb:25,bpb:2,cph:25};
+  var ids=Object.keys(F);
+  var el={}; ids.forEach(function(k){ el[k]=document.getElementById(k); });
+  var chain=document.getElementById('chain'), warn=document.getElementById('warn');
+
+  function n(x){ var v=parseFloat(x); return isFinite(v)?v:NaN; }
+  function money(v){ return '$'+Math.round(v).toLocaleString(); }
+  function r1(v){ return (Math.round(v*10)/10).toLocaleString(); }
+  function r0(v){ return Math.round(v).toLocaleString(); }
+
+  function row(i,label,math,val,cap){
+    return '<div class="step"><div class="num">'+i+'</div>'+
+      '<div class="sbody"><div class="slab">'+label+'</div><div class="smath">'+math+'</div></div>'+
+      '<div class="sval">'+val+'<small>'+cap+'</small></div></div>';
+  }
+
+  function calc(){
+    var v={}; var bad=false;
+    ids.forEach(function(k){ v[k]=n(el[k].value); if(!(v[k]>0)) bad=true; });
+    if(v.close>100) v.close=100; if(v.comp>100) v.comp=100;
+    warn.style.display = bad ? 'block' : 'none';
+    if(bad){ chain.innerHTML=''; ['t1','t2','t3','calDemos','calPhone'].forEach(function(t){document.getElementById(t).textContent='—';});
+             document.getElementById('punch').innerHTML=''; return; }
+
+    var orders   = v.goal / v.avg;
+    var held     = orders / (v.close/100);
+    var booked   = held  / (v.comp/100);
+    var bookedWk = Math.ceil(booked / v.weeks);
+    var heldWk   = held / v.weeks;
+    var callsWk  = bookedWk * (v.cpb / v.bpb);
+    var hoursWk  = callsWk / v.cph;
+
+    chain.innerHTML =
+      row(1,'Orders you need','Goal '+money(v.goal)+' &divide; average order '+money(v.avg), r0(orders),'orders') +
+      row(2,'Demos you need to HOLD',r0(orders)+' orders &divide; '+r0(v.close)+'% closing ratio', r0(held),'demos') +
+      row(3,'Demos you need to BOOK',r0(held)+' demos &divide; '+r0(v.comp)+'% completion ratio', r0(booked),'demos') +
+      row(4,'Booked demos per week',r0(booked)+' demos &divide; '+r0(v.weeks)+' weeks, rounded up', r0(bookedWk),'per week') +
+      row(5,'Calls per week','About '+r1(v.cpb/v.bpb)+' calls to book one demo &times; '+r0(bookedWk)+' demos', r0(callsWk),'calls') +
+      row(6,'Phone time per week',r0(callsWk)+' calls &divide; '+r0(v.cph)+' calls an hour', r1(hoursWk),'hours');
+
+    document.getElementById('t1').textContent = r0(bookedWk);
+    document.getElementById('t2').textContent = r0(callsWk);
+    document.getElementById('t3').textContent = r1(hoursWk);
+
+    var nBlocks = Math.max(1, Math.round(hoursWk/1.25));
+    var per = hoursWk / nBlocks;
+    var blocksTxt = nBlocks + (nBlocks===1?' block of ':' blocks of ') + r1(per) + (per===1?' hour':' hours');
+
+    document.getElementById('calDemos').innerHTML =
+      '<b>' + r0(bookedWk) + (bookedWk===1?' demo booked':' demos booked') + '</b>, about an hour' + (bookedWk===1?'':' each') + '. ' +
+      'Where ' + (bookedWk===1?'is that demo':'are those ' + r0(bookedWk) + ' demos') + ' going in your week?';
+    document.getElementById('calPhone').innerHTML =
+      '<b>' + r0(callsWk) + ' calls</b> &mdash; that\'s ' + r1(hoursWk) + ' hours on the phone, split into ' +
+      blocksTxt + '. Where ' + (nBlocks===1?'is that block':'are those blocks') + ' going?';
+
+    document.getElementById('punch').innerHTML =
+      'That is <b>' + r1(hoursWk) + ' hours on the phone a week</b> and <b>' + Math.ceil(heldWk).toLocaleString() +
+      ' demos actually held a week</b> — for ' + money(v.goal) + ' this fall. Not a personality change. A Tuesday night and a Saturday morning.';
+  }
+
+  ids.forEach(function(k){ el[k].addEventListener('input',calc); });
+  document.getElementById('reset').addEventListener('click',function(){
+    ids.forEach(function(k){ el[k].value=F[k]; }); calc();
+  });
+  calc();
+})();
+</script>
+</body>
+</html>
